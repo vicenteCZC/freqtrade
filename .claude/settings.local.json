@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Get-Process -Id 44444, 40052)",
+      "PowerShell(\\(Get-WmiObject Win32_Process -Filter \"ProcessId=44444\"\\).CommandLine; \\(Get-WmiObject Win32_Process -Filter \"ProcessId=40052\"\\).CommandLine)",
+      "PowerShell(Stop-Process -Id 44444 -Force)",
+      "PowerShell(\\(Get-WmiObject Win32_Process -Filter \"ProcessId=40052\"\\).CommandLine; \\(Get-WmiObject Win32_Process -Filter \"ProcessId=40052\"\\).ExecutablePath)",
+      "PowerShell($proc = Get-WmiObject Win32_Process -Filter \"ProcessId=40052\"; $proc.ExecutablePath; Write-Host \"WorkDir:\"; \\(Get-Item \"C:\\\\Users\\\\gparc\\\\freqtrade\"\\).FullName; ls C:\\\\Users\\\\gparc\\\\freqtrade\\\\user_data\\\\freqagent 2>$null; ls C:\\\\Users\\\\gparc\\\\freqtrade\\\\user_data\\\\notebooks 2>$null | Select-Object Name -First 10)",
+      "PowerShell(\\(Get-WmiObject Win32_Process -Filter \"ProcessId=43196\"\\).CommandLine)",
+      "WebSearch",
+      "WebFetch(domain:deepwiki.com)",
+      "WebFetch(domain:alexbobes.com)",
+      "Bash(mkdir -p \"/c/Users/gparc/.claude/skills/freqtrade\")",
+      "WebFetch(domain:github.com)",
+      "PowerShell(\\(Get-WmiObject Win32_Process -Filter \"ProcessId=13192\"\\).CommandLine)",
+      "WebFetch(domain:www.freqtrade.io)",
+      "Bash(ls -la /tmp/freqtrade-strategies/ | head -30)",
+      "Read(//tmp/**)",
+      "Bash(xargs grep -l \"scalp\\\\|high.*frequency\\\\|5m\\\\|1m\")",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(gh repo *)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://raw.githubusercontent.com/freqtrade/freqtrade-strategies/main/user_data/strategies/ClucMay72018.py\" -OutFile \"$env:TEMP\\\\ClucMay72018.py\" -ErrorAction Stop; Get-Content \"$env:TEMP\\\\ClucMay72018.py\")",
+      "Bash(curl -s \"https://api.github.com/repos/freqtrade/freqtrade-strategies/contents/user_data/strategies?per_page=100\")",
+      "Bash(curl -s \"https://api.github.com/repos/freqtrade/freqtrade-strategies/contents/user_data/strategies?per_page=200\")",
+      "Bash(curl -s \"https://api.github.com/repos/freqtrade/freqtrade-strategies/branches\")",
+      "Bash(curl -s \"https://api.github.com/repos/freqtrade/freqtrade-strategies/contents/user_data/strategies?per_page=300\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/freqtrade/freqtrade-strategies/refs/heads/main/user_data/strategies/berlinguyinca/ClucMay72018.py\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\gparc\\.claude\\skills"
+    ]
+  }
+}
